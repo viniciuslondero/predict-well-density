@@ -1,12 +1,12 @@
-# Python 3.11. Tested with the versions below; newer versions should also work.
-numpy>=2.4
-pandas>=3.1
-matplotlib>=3.11
+# Python 3.11. Minimum versions; pip installs the newest release that supports your Python.
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
 seaborn>=0.13
-scikit-learn>=1.9
-scipy>=1.17
-xgboost>=3.4
-lasio>=0.32
+scikit-learn>=1.4
+scipy>=1.11
+xgboost>=2.0
+lasio>=0.31
 openpyxl>=3.1
 # Optional: Bayesian hyper-parameter search (falls back to a randomized search if missing)
 scikit-optimize>=0.10
