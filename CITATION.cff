@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Bulk Density (RHOB/DEN) Prediction from Well Logs"
+type: software
+authors:
+  - family-names: Londero
+    given-names: Vinicius
+repository-code: "https://github.com/viniciuslondero/predict-well-density"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-03
+keywords:
+  - machine learning
+  - xgboost
+  - petrophysics
+  - well logs
+  - bulk density
+  - evaporites
+  - elastic properties
+abstract: >-
+  Machine-learning workflow to predict the bulk density log (RHOB/DEN) from gamma ray,
+  P-wave velocity and lithology in evaporite intervals. It compares XGBoost with a
+  mineral mixture model and empirical relations under leave-one-well-out cross-validation,
+  fills missing shear velocity from VP and computes dynamic elastic properties.

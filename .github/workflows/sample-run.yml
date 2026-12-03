@@ -1,0 +1,36 @@
+name: Sample run
+
+# Runs both scripts on the synthetic wells in sample_data/ to check that the workflow still works end to end.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg   # no display: figures are saved, plt.show() does nothing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Train
+        run: python train_rhob_model.py
+      - name: Predict
+        run: python predict_rhob.py
+      - name: Upload outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-run-outputs
+          path: |
+            model_output/
+            predictions/
+          retention-days: 7

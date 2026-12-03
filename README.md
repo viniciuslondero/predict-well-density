@@ -1,5 +1,7 @@
 # Bulk Density (RHOB/DEN) Prediction from Well Logs
 
+[![Sample run](https://github.com/viniciuslondero/predict-well-density/actions/workflows/sample-run.yml/badge.svg)](https://github.com/viniciuslondero/predict-well-density/actions/workflows/sample-run.yml)
+
 Machine-learning workflow to predict the bulk density log (DEN / RHOB) from other well logs
 (gamma ray, P-wave velocity and lithology), and to fill gaps in wells where density was not
 recorded. The model is trained on wells that have a measured density log and then applied to new wells.
@@ -88,7 +90,7 @@ geomechanics need a separate correlation.
 ## Requirements
 
 - Python 3.11
-- `numpy`, `pandas`, `matplotlib`, `seaborn`, `scikit-learn`, `scipy`
+- The packages in `requirements.txt`: `numpy`, `pandas`, `matplotlib`, `seaborn`, `scikit-learn`, `scipy`
 - `xgboost`, `lasio`, `openpyxl`
 - `scikit-optimize` (optional; falls back to a randomized search if missing)
 
@@ -97,7 +99,7 @@ Example setup with conda:
 ```bash
 conda create -n rhob python=3.11
 conda activate rhob
-pip install numpy pandas matplotlib seaborn scikit-learn scipy xgboost lasio scikit-optimize openpyxl
+pip install -r requirements.txt
 ```
 
 ## Usage
@@ -134,7 +136,7 @@ Both scripts can also be run cell by cell in Spyder or VS Code (cells are marked
 ## Data
 
 Your own LAS files and the generated outputs are not versioned. `.gitignore` ignores every top-level
-folder except `sample_data/` and `docs/`, so any data folder you create in the project stays local.
+folder except `sample_data/`, `docs/` and `.github/`, so any data folder you create in the project stays local.
 
 ## Quick test with synthetic data
 
@@ -206,3 +208,8 @@ and the elastic properties from both:
 - Schlumberger. *Log Interpretation Charts*.
 - Wyllie, M. R. J., Gregory, A. R. and Gardner, L. W. (1956). Elastic wave velocities in heterogeneous
   and porous media. *Geophysics*, 21(1), 41–70.
+
+## License and citation
+
+MIT License, see [`LICENSE`](LICENSE). To cite this software, use the "Cite this repository" button on
+GitHub or [`CITATION.cff`](CITATION.cff).
